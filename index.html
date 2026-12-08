@@ -5,8 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jeremy | OSINT, brand protection &amp; threat analysis</title>
 <meta name="description" content="Singapore-based intelligence professional with 14 years in intelligence operations. Personal OSINT tools for brand protection and threat analysis that show the evidence, explain confidence, and flag gaps.">
+<meta property="og:title" content="Jeremy — OSINT &amp; brand protection projects">
+<meta property="og:description" content="Personal OSINT tools for brand protection and threat analysis, built by a Singapore-based intelligence professional with 14 years in intelligence operations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://n3bula04.github.io/">
+<meta property="og:image" content="https://n3bula04.github.io/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jeremy — OSINT &amp; brand protection projects">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jeremy — OSINT &amp; brand protection projects">
+<meta name="twitter:description" content="Personal OSINT tools for brand protection and threat analysis, built by a Singapore-based intelligence professional with 14 years in intelligence operations.">
+<meta name="twitter:image" content="https://n3bula04.github.io/assets/og-image.png">
+<meta name="twitter:image:alt" content="Jeremy — OSINT &amp; brand protection projects">
 <meta name="color-scheme" content="light dark">
 <!-- No analytics, no tracking scripts, no external fonts. -->
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,6 +44,7 @@
     <p class="eyebrow">Singapore · Intelligence operations · OSINT &amp; brand protection</p>
     <h1>Jeremy</h1>
     <p class="tagline">Singapore-based intelligence professional with 14 years in intelligence operations. I build personal OSINT tools for brand protection and threat analysis that show the evidence, explain confidence, and flag gaps.</p>
+    <p class="what-i-do"><strong>What I do:</strong> OSINT investigations · Brand &amp; domain monitoring · Threat reporting · Python tooling</p>
     <div class="cta">
       <a class="btn primary" href="#projects">See the projects</a>
       <a class="btn" href="https://github.com/N3bula04" rel="me noopener">GitHub</a>
@@ -40,113 +55,85 @@
 <section id="projects" class="band">
   <div class="wrap section">
     <h2>Projects</h2>
-    <p class="muted">Personal portfolio projects in OSINT, brand protection, threat analysis and video analysis. Every card says how to use the project: some can be read in your browser, the rest are downloaded and run on your own computer. Domain Brand Alert, the OSINT Pivot Tool and osint-collectors are public on GitHub. Video Intel Brief and Open Source Person Brief are not public yet. Examples use fictional names and reserved <code>.test</code> domains.</p>
+    <p class="muted projects-intro">Personal OSINT, brand protection and threat analysis projects with fictional examples. Video Intel Brief’s code is coming soon.</p>
 
-    <article class="project featured">
-      <header>
-        <div>
-          <p class="kicker">Featured</p>
-          <h3>Domain Brand Alert</h3>
-        </div>
-        <p class="tags"><a class="code-link" href="samples/northwind-investigation.html" aria-label="Read the sample investigation for Northwind Bakery">Read the sample investigation</a><a class="code-link" href="https://github.com/N3bula04/domain-brand-alert" rel="noopener" aria-label="View code for Domain Brand Alert">View code</a><span>Python</span><span>FastAPI</span><span>SQLite</span><span>Brand protection</span></p>
-      </header>
-      <h4>Northwind Bakery sample investigation</h4>
-      <ul>
-        <li>I would look first at <code>secure-northwind-bakery.test</code> (<strong>high priority, medium confidence</strong>) because of the nameserver overlap and login-style certificate names.</li>
-        <li>I would downgrade <code>nrthwind-bakery.test</code> (<strong>medium priority, low confidence</strong>). The only overlaps are a shared CDN address and the same registrar, both weak signals.</li>
-      </ul>
-      <p><strong>What it is:</strong> a small local web app that watches a brand's domain for lookalikes. It generates typosquat, homoglyph, bit-flip, hyphen and TLD variants, then checks them against public DNS, certificate-transparency logs (crt.sh) and RDAP.</p>
-      <ul>
-        <li>A watchlist with scheduled re-scans, allowlists and a "new since last scan" view, so only fresh findings surface.</li>
-        <li>Each finding shows priority and confidence separately, the trigger, what would change the assessment and the next action.</li>
-        <li>A related-infrastructure panel shows where a lookalike overlaps with your own domain: the same IP, nameserver or certificate. It deliberately plays down overlaps that come from shared CDNs, bulk hosting or registrars.</li>
-        <li>A one-click evidence-pack ZIP, plus a demo mode with synthetic findings when public APIs are rate-limited.</li>
-      </ul>
-      <figure class="project-figure">
-        <a href="assets/brand-alert-demo.png">
-          <img src="assets/brand-alert-demo.png" alt="Fictional Domain Brand Alert dashboard showing the nameserver overlap for secure-northwind-bakery.test (high priority, medium confidence in the worked case) and only shared CDN and registrar overlaps for nrthwind-bakery.test (medium priority, low confidence)" width="1280" height="4424">
+    <div class="grid project-grid">
+      <article class="project">
+        <h3>Domain Brand Alert</h3>
+        <p class="project-summary">Monitors a brand’s domain for lookalikes and shows the evidence behind each alert.</p>
+        <ul>
+          <li>Scheduled scans surface new lookalikes.</li>
+          <li>Findings show priority and confidence separately.</li>
+          <li>Evidence packs make findings easy to share.</li>
+        </ul>
+        <a class="project-visual" href="assets/brand-alert-demo.png">
+          <img src="assets/brand-alert-thumb.png" alt="Open the full fictional Northwind Bakery monitoring dashboard" width="1280" height="800" loading="lazy">
         </a>
-        <figcaption>Fictional demo screenshot. In the worked case, <code>secure-northwind-bakery.test</code> has high priority and medium confidence. I downgrade <code>nrthwind-bakery.test</code> to medium priority and low confidence because it shares only a CDN address and registrar.</figcaption>
-      </figure>
-      <p class="howto"><strong>How to use it:</strong> in your browser, <a href="samples/northwind-investigation.html">read the sample investigation</a>. To run the app yourself, download it and follow the README: <code>git clone</code>, <code>pip install -r requirements.txt</code>, then start it locally and click <strong>Quick demo</strong>.</p>
-      <p class="limits"><strong>Limits:</strong> results are heuristic signals with false positives, not attribution or takedown advice. Only monitor brands you're authorised to watch.</p>
-    </article>
+        <p class="howto"><strong>How to use:</strong> <a href="samples/northwind-investigation.html">Read the sample in your browser</a>.</p>
+        <p class="project-links">
+          <a href="samples/northwind-investigation.html">Sample investigation</a>
+          <a href="https://github.com/N3bula04/domain-brand-alert">View code</a>
+          <a href="https://github.com/N3bula04/domain-brand-alert#readme">README</a>
+        </p>
+        <p class="limits"><strong>Limits:</strong> Heuristic alerts can produce false positives.</p>
+      </article>
 
-    <article class="project featured">
-      <header>
-        <div>
-          <p class="kicker">Featured</p>
-          <h3>OSINT Pivot Tool</h3>
+      <article class="project">
+        <h3>OSINT Pivot Tool</h3>
+        <p class="project-summary">Pivots one hop from a domain through public DNS, certificate and registration data to produce a sourced report.</p>
+        <ul>
+          <li>Each link shows its source and confidence.</li>
+          <li>Shared hosting and CDNs carry less weight.</li>
+          <li>The collection log shows missing data.</li>
+        </ul>
+        <a class="project-visual" href="samples/pivot-tool-report.html">
+          <img src="assets/pivot-report-thumb.png" alt="Read the fictional infrastructure pivot report for example-demo.test" width="1280" height="800" loading="lazy">
+        </a>
+        <p class="howto"><strong>How to use:</strong> <a href="samples/pivot-tool-report.html">Read the sample in your browser</a>.</p>
+        <p class="project-links">
+          <a href="samples/pivot-tool-report.html">Sample report</a>
+          <a href="https://github.com/N3bula04/osint-pivot-tool">View code</a>
+          <a href="https://github.com/N3bula04/osint-pivot-tool#readme">README</a>
+        </p>
+        <p class="limits"><strong>Limits:</strong> Infrastructure links are leads for follow-up.</p>
+      </article>
+
+      <article class="project">
+        <h3>Video Intel Brief</h3>
+        <p class="project-summary">Turns a public video into a one-page brief with a transcript, on-screen text, speakers and evidence for each name.</p>
+        <ul>
+          <li>Names come only from captions, self-introductions or post details, with evidence for each.</li>
+          <li>No facial recognition or reverse face search.</li>
+        </ul>
+        <div class="project-visual">
+          <img src="assets/video-brief-thumb.png" alt="Fictional brief entry showing a field reporter’s name supported by a caption at 00:02 and a self-introduction at 00:14" width="1280" height="800" loading="lazy">
         </div>
-        <p class="tags"><a class="code-link" href="samples/pivot-tool-report.html" aria-label="Read a sample OSINT Pivot Tool report">Read sample report</a><a class="code-link" href="https://github.com/N3bula04/osint-pivot-tool" rel="noopener" aria-label="View code for OSINT Pivot Tool">View code</a><span>Python</span><span>CLI</span><span>CTI</span><span>pytest + CI</span></p>
-      </header>
-      <p><strong>What it is:</strong> a command-line tool that starts from one seed domain, collects public DNS, certificate-transparency and RDAP data, pivots one hop to related domains and IPs, and writes a Markdown report plus a CSV of links.</p>
-      <ul>
-        <li>Every link cites its evidence and data source, and carries a High, Medium or Low confidence rating with a one-line reason.</li>
-        <li>Shared infrastructure such as CDNs, managed DNS, mail providers and cloud hosting is flagged and downgraded, so coincidences don't read as connections.</li>
-        <li>Sources that fail or return nothing are logged, so gaps are visible rather than hidden.</li>
-        <li>It never attributes activity to a named actor. It has an offline synthetic demo, a pytest suite and GitHub Actions CI.</li>
-      </ul>
-      <p class="howto"><strong>How to use it:</strong> in your browser, <a href="samples/pivot-tool-report.html">read the sample report</a>. To run it yourself, download it and see the README: <code>python pivot.py --demo</code> runs a fully offline demo, and <code>python pivot.py example.com</code> does a live lookup.</p>
-      <p class="limits">The <a href="samples/pivot-tool-report.html">sample report</a> is the actual fictional offline demo output, starting from <code>example-demo.test</code>. You can read it in the browser without opening the code.</p>
-    </article>
+        <p class="howto"><strong>How to use:</strong> download and run on your own computer — code coming soon.</p>
+        <p class="project-links">
+          <!-- VIB_LINK -->
+          <span>Code coming soon</span>
+        </p>
+        <p class="limits"><strong>Limits:</strong> ~80% name precision, ~31% recall on unseen videos; best on English news/interview clips with name captions.</p>
+      </article>
 
-    <article class="project featured">
-      <header>
-        <div>
-          <p class="kicker">New</p>
-          <h3>Video Intel Brief</h3>
+      <article class="project">
+        <h3>osint-collectors</h3>
+        <p class="project-summary">A small Python library for DNS, certificate transparency (crt.sh) and RDAP lookups, with caching, backoff and rate-limit handling.</p>
+        <ul>
+          <li>Uses the Public Suffix List to group domains.</li>
+          <li>Replays saved responses for offline tests.</li>
+        </ul>
+        <div class="project-visual">
+          <img src="assets/collectors-thumb.png" alt="Fictional DNS lookup showing an A record at 192.0.2.10 and a .test nameserver" width="1280" height="800" loading="lazy">
         </div>
-        <p class="tags"><a class="code-link" href="https://github.com/N3bula04/video-intel-brief" rel="noopener" aria-label="View code for Video Intel Brief">View code</a><span>Python</span><span>CLI</span><span>Whisper</span><span>OCR</span><span>Local-first</span></p>
-      </header>
-      <p><strong>What it is:</strong> a command-line tool that turns a public video (or a local file) into a one-page brief: a transcript, the text shown on screen, who is speaking, the people named in the video with the evidence for each name, and a short summary.</p>
-      <ul>
-        <li>Names come only from on-screen captions, what people say about themselves, or the post's own details, and each name is shown with its evidence.</li>
-        <li>No facial recognition and no reverse face search. Faces are only grouped within the same video, and nothing is matched against outside photos or databases.</li>
-        <li>Public videos only: no logins, cookies, proxies or bot-check workarounds. Everything runs on your own computer by default.</li>
-      </ul>
-      <figure class="project-figure illustration" aria-label="Fictional example of a brief entry">
-        <div class="brief-mock" role="img" aria-label="Fictional example entry: a speaker named Maya Lim, role Field Reporter, with evidence from an on-screen caption at 00:02 and a self-introduction at 00:14">
-          <div class="brief-avatar" aria-hidden="true">ML</div>
-          <div>
-            <p class="brief-name">Maya Lim <span>Field Reporter</span></p>
-            <p class="brief-line"><strong>Evidence:</strong> on-screen caption &ldquo;MAYA LIM&rdquo; at 00:02; self-introduction &ldquo;I&rsquo;m Maya Lim&rdquo; at 00:14</p>
-            <p class="brief-line"><strong>Voice-to-face link:</strong> possible (caption timing only)</p>
-          </div>
-        </div>
-        <figcaption>Fictional illustration of one entry in a brief. No real people or faces are shown.</figcaption>
-      </figure>
-      <p class="finding"><strong>Measured on 6 unseen videos:</strong> 80% of the names it reported were right, but it found only about 31% of the real names. It works best on English news and interview videos with name captions, and is weak on podcasts, Chinese-script names and vertical shorts. It would rather leave someone unnamed than guess.</p>
-      <p class="howto"><strong>How to use it:</strong> it is not a website. Download it and run it on your computer (Python and FFmpeg needed); the README has the install steps, the <code>vib analyze</code> command and the results and limits.</p>
-      <p class="limits"><strong>Limits:</strong> a personal portfolio project, not audited or supported. Use it only on public videos you may lawfully analyse. The GitHub link will work once the repository is made public.</p>
-    </article>
-
-    <article class="project">
-      <header><h3>osint-collectors</h3><p class="tags"><a class="code-link" href="https://github.com/N3bula04/osint-collectors" rel="noopener" aria-label="View code for osint-collectors">View code</a><span>Python library</span><span>DNS</span><span>CT logs</span><span>RDAP</span></p></header>
-      <p><strong>What it is:</strong> a small shared library I pulled out of the two tools above so they use the same collectors for DNS records, crt.sh certificate entries and RDAP registration data.</p>
-      <ul>
-        <li>It handles the unglamorous parts: a local JSON cache that never caches errors, backoff on server errors, and respecting HTTP 429 / Retry-After instead of hammering free services.</li>
-        <li>Registrable-domain logic uses the Public Suffix List's ICANN section, so <code>shop.example.test</code> and hosted subdomains are grouped correctly.</li>
-        <li>An offline replay mode blocks the network, so tests are reproducible.</li>
-      </ul>
-      <p class="howto"><strong>How to use it:</strong> it is a Python library, not an app, so there is no browser demo. Install it with pip from GitHub and import it in your own scripts; see the README.</p>
-      <p class="limits"><strong>Limits:</strong> a well-tested hobby library for small, occasional lookups by one person. It's not audited, not on PyPI and not meant for bulk scanning.</p>
-    </article>
-
-    <article class="project">
-      <header><h3>Open Source Person Brief</h3><p class="tags"><span class="priv">Code private for now</span><span>Python</span><span>FastAPI</span><span>Public sources</span><span>Ethics-first</span></p></header>
-      <p><strong>What it is:</strong> a local app that helps me get oriented before meeting a speaker, author or business contact. It compiles a one-page brief from public, indexed sources such as Wikipedia, Wikidata, Open Library and Crossref.</p>
-      <ul>
-        <li>Every brief records which sources returned usable data and whether the result is fully live, partial or a demo, so it never implies more certainty than it has.</li>
-        <li>Explicit confidence notes and a "gaps" section, because common names collide.</li>
-        <li>The demo mode uses a clearly fictional sample and is never attributed to the name that was searched.</li>
-      </ul>
-      <p class="howto"><strong>How to use it:</strong> not available yet. The code is private while I tidy it for release, so there is no demo or download.</p>
-      <div class="ethics">
-        <p><strong>How I frame its use:</strong> public indexed data only, for a legitimate purpose such as preparing for a meeting, ideally with the person's knowledge. There's no login bypass, no private-profile scraping, no breach data and no email hunting. It isn't for doxxing, harassment or screening decisions, and anything it finds should be verified before you act on it.</p>
-      </div>
-    </article>
-
+        <p class="howto"><strong>How to use:</strong> Install with pip from GitHub — see README.</p>
+        <p class="project-links">
+          <a href="https://github.com/N3bula04/osint-collectors">View code</a>
+          <a href="https://github.com/N3bula04/osint-collectors#readme">README</a>
+        </p>
+        <p class="limits"><strong>Limits:</strong> Designed for small, occasional lookups.</p>
+      </article>
+    </div>
   </div>
 </section>
 
