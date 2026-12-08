@@ -40,7 +40,7 @@
 <section id="projects" class="band">
   <div class="wrap section">
     <h2>Projects</h2>
-    <p class="muted">Personal portfolio projects in OSINT, brand protection and threat analysis. Domain Brand Alert, the OSINT Pivot Tool, osint-collectors and Chipless are public on GitHub. Open Source Person Brief and Trading Bot Lab are still private while I tidy them for release. Examples use fictional names and reserved <code>.test</code> domains.</p>
+    <p class="muted">Personal portfolio projects in OSINT, brand protection, threat analysis and video analysis. Every card says how to use the project: some can be read in your browser, the rest are downloaded and run on your own computer. Domain Brand Alert, the OSINT Pivot Tool and osint-collectors are public on GitHub. Video Intel Brief, Open Source Person Brief and Trading Bot Lab are not public yet. Examples use fictional names and reserved <code>.test</code> domains.</p>
 
     <article class="project featured">
       <header>
@@ -68,6 +68,7 @@
         </a>
         <figcaption>Fictional demo screenshot. In the worked case, <code>secure-northwind-bakery.test</code> has high priority and medium confidence. I downgrade <code>nrthwind-bakery.test</code> to medium priority and low confidence because it shares only a CDN address and registrar.</figcaption>
       </figure>
+      <p class="howto"><strong>How to use it:</strong> in your browser, <a href="samples/northwind-investigation.html">read the sample investigation</a>. To run the app yourself, download it and follow the README: <code>git clone</code>, <code>pip install -r requirements.txt</code>, then start it locally and click <strong>Quick demo</strong>.</p>
       <p class="limits"><strong>Limits:</strong> results are heuristic signals with false positives, not attribution or takedown advice. Only monitor brands you're authorised to watch.</p>
     </article>
 
@@ -86,7 +87,38 @@
         <li>Sources that fail or return nothing are logged, so gaps are visible rather than hidden.</li>
         <li>It never attributes activity to a named actor. It has an offline synthetic demo, a pytest suite and GitHub Actions CI.</li>
       </ul>
+      <p class="howto"><strong>How to use it:</strong> in your browser, <a href="samples/pivot-tool-report.html">read the sample report</a>. To run it yourself, download it and see the README: <code>python pivot.py --demo</code> runs a fully offline demo, and <code>python pivot.py example.com</code> does a live lookup.</p>
       <p class="limits">The <a href="samples/pivot-tool-report.html">sample report</a> is the actual fictional offline demo output, starting from <code>example-demo.test</code>. You can read it in the browser without opening the code.</p>
+    </article>
+
+    <article class="project featured">
+      <header>
+        <div>
+          <p class="kicker">New</p>
+          <h3>Video Intel Brief</h3>
+        </div>
+        <p class="tags"><a class="code-link" href="https://github.com/N3bula04/video-intel-brief" rel="noopener" aria-label="View code for Video Intel Brief">View code</a><span>Python</span><span>CLI</span><span>Whisper</span><span>OCR</span><span>Local-first</span></p>
+      </header>
+      <p><strong>What it is:</strong> a command-line tool that turns a public video (or a local file) into a one-page brief: a transcript, the text shown on screen, who is speaking, the people named in the video with the evidence for each name, and a short summary.</p>
+      <ul>
+        <li>Names come only from on-screen captions, what people say about themselves, or the post's own details, and each name is shown with its evidence.</li>
+        <li>No facial recognition and no reverse face search. Faces are only grouped within the same video, and nothing is matched against outside photos or databases.</li>
+        <li>Public videos only: no logins, cookies, proxies or bot-check workarounds. Everything runs on your own computer by default.</li>
+      </ul>
+      <figure class="project-figure illustration" aria-label="Fictional example of a brief entry">
+        <div class="brief-mock" role="img" aria-label="Fictional example entry: a speaker named Maya Lim, role Field Reporter, with evidence from an on-screen caption at 00:02 and a self-introduction at 00:14">
+          <div class="brief-avatar" aria-hidden="true">ML</div>
+          <div>
+            <p class="brief-name">Maya Lim <span>Field Reporter</span></p>
+            <p class="brief-line"><strong>Evidence:</strong> on-screen caption &ldquo;MAYA LIM&rdquo; at 00:02; self-introduction &ldquo;I&rsquo;m Maya Lim&rdquo; at 00:14</p>
+            <p class="brief-line"><strong>Voice-to-face link:</strong> possible (caption timing only)</p>
+          </div>
+        </div>
+        <figcaption>Fictional illustration of one entry in a brief. No real people or faces are shown.</figcaption>
+      </figure>
+      <p class="finding"><strong>Measured on 6 unseen videos:</strong> 80% of the names it reported were right, but it found only about 31% of the real names. It works best on English news and interview videos with name captions, and is weak on podcasts, Chinese-script names and vertical shorts. It would rather leave someone unnamed than guess.</p>
+      <p class="howto"><strong>How to use it:</strong> it is not a website. Download it and run it on your computer (Python and FFmpeg needed); the README has the install steps, the <code>vib analyze</code> command and the results and limits.</p>
+      <p class="limits"><strong>Limits:</strong> a personal portfolio project, not audited or supported. Use it only on public videos you may lawfully analyse. The GitHub link will work once the repository is made public.</p>
     </article>
 
     <article class="project">
@@ -97,6 +129,7 @@
         <li>Registrable-domain logic uses the Public Suffix List's ICANN section, so <code>shop.example.test</code> and hosted subdomains are grouped correctly.</li>
         <li>An offline replay mode blocks the network, so tests are reproducible.</li>
       </ul>
+      <p class="howto"><strong>How to use it:</strong> it is a Python library, not an app, so there is no browser demo. Install it with pip from GitHub and import it in your own scripts; see the README.</p>
       <p class="limits"><strong>Limits:</strong> a well-tested hobby library for small, occasional lookups by one person. It's not audited, not on PyPI and not meant for bulk scanning.</p>
     </article>
 
@@ -108,6 +141,7 @@
         <li>Explicit confidence notes and a "gaps" section, because common names collide.</li>
         <li>The demo mode uses a clearly fictional sample and is never attributed to the name that was searched.</li>
       </ul>
+      <p class="howto"><strong>How to use it:</strong> not available yet. The code is private while I tidy it for release, so there is no demo or download.</p>
       <div class="ethics">
         <p><strong>How I frame its use:</strong> public indexed data only, for a legitimate purpose such as preparing for a meeting, ideally with the person's knowledge. There's no login bypass, no private-profile scraping, no breach data and no email hunting. It isn't for doxxing, harassment or screening decisions, and anything it finds should be verified before you act on it.</p>
       </div>
@@ -123,12 +157,8 @@
           <li>Every strategy is compared against simply buying and holding.</li>
         </ul>
         <p class="finding"><strong>The candid finding:</strong> most strategies, especially the fast intraday ones, did <em>not</em> beat buy-and-hold once realistic costs were included. Several had a small edge before costs that the costs wiped out. The most useful thing the lab taught me is how easily a backtest flatters an idea.</p>
+        <p class="howto"><strong>How to use it:</strong> not available yet. It is private and not on GitHub, so there is no demo or download.</p>
         <p class="limits"><strong>Not financial advice.</strong> It's research and paper trading only: no real money, no broker connection and no profit claims.</p>
-      </article>
-      <article class="project">
-        <header><h4>Chipless</h4><p class="tags"><a class="code-link" href="https://n3bula04.github.io/poker/" rel="noopener" aria-label="Try the Chipless app">Try the app</a><a class="code-link" href="https://github.com/N3bula04/poker" rel="noopener" aria-label="View code for Chipless">View code</a><span>JavaScript</span><span>GitHub Pages</span></p></header>
-        <p><strong>What it is:</strong> a single-page browser poker chip tracker. Set players and stacks, then track antes, bets and pots as you play. Everything stays in your browser. No accounts and no API keys.</p>
-        <p class="limits"><strong>Limits:</strong> a personal learning project, not a commercial product or a gambling service.</p>
       </article>
     </div>
   </div>

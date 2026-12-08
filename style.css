@@ -240,3 +240,10 @@ h3{font-size:1.15rem;margin:0 0 8px}
 
 .table-wrap:focus{outline:2px solid var(--accent);outline-offset:2px}
 .meta-list code{word-break:break-all}
+
+.howto{margin:12px 0 0;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:.95rem}
+.illustration .brief-mock{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);max-width:640px}
+.brief-avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--band);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+.brief-name{margin:0 0 4px;font-weight:700}
+.brief-name span{font-weight:500;font-size:.85rem;color:var(--muted);margin-left:8px}
+.brief-line{margin:2px 0;font-size:.9rem;color:var(--muted)}
