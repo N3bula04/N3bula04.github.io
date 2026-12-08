@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OSINT Pivot Tool — fictional demo report | Jeremy</title>
+<title>OSINT Pivot Tool: fictional demo report | Jeremy</title>
 <meta name="description" content="Fictional offline demo report from the OSINT Pivot Tool, starting at example-demo.test. Opens with an assessment of the links that matter most, an alternative explanation, and the biggest source gap, then the full evidence table. No live or real-world infrastructure.">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
@@ -54,12 +54,12 @@
 <p>This lead summary draws on the collected links and collection log. Use it to guide verification without drawing conclusions or assigning responsibility.</p>
 <p><strong>Priority leads</strong></p>
 <ol>
-<li><code>partner-demo.test</code> from <code>example-demo.test</code> (<strong>High</strong>, <code>ct_shared_certificate</code>) — Both names sit on the same certificate; the requester proved control of both at issuance (CA domain validation) (also observed via <code>shared_ip</code>).</li>
-<li><code>192.0.2.0/26</code> from <code>192.0.2.10</code> (<strong>High</strong>, <code>rdap_netblock</code>) — Netblock holder name matches the seed&#x27;s registrant/name; the IP space appears dedicated to the same organisation.</li>
-<li><code>192.0.2.25</code> from <code>mx1.example-demo.test</code> (<strong>High</strong>, <code>dns_a</code>) — A host under the seed&#x27;s own domain resolves to a non-CDN IP the seed itself does not use, and PTR/RDAP ties that IP to the seed.</li>
+<li><code>partner-demo.test</code> from <code>example-demo.test</code> (<strong>High</strong>, <code>ct_shared_certificate</code>): Both names sit on the same certificate; the requester proved control of both at issuance (CA domain validation) (also observed via <code>shared_ip</code>).</li>
+<li><code>192.0.2.0/26</code> from <code>192.0.2.10</code> (<strong>High</strong>, <code>rdap_netblock</code>): Netblock holder name matches the seed&#x27;s registrant/name; the IP space appears dedicated to the same organisation.</li>
+<li><code>192.0.2.25</code> from <code>mx1.example-demo.test</code> (<strong>High</strong>, <code>dns_a</code>): A host under the seed&#x27;s own domain resolves to a non-CDN IP the seed itself does not use, and PTR/RDAP ties that IP to the seed.</li>
 </ol>
 <p><strong>Alternative explanation:</strong> <code>partner-demo.test</code> may be a customer or vendor using the same infrastructure, so the overlap could reflect a service relationship.</p>
-<p><strong>Biggest source gap:</strong> DNS query <code>198.51.100.50 PTR</code> returned <code>nxdomain</code> — <code>name does not exist</code>. This lookup would help check the possible origin IP. Collection logged 0 failed and 14 no-data queries.</p>
+<p><strong>Biggest source gap:</strong> DNS query <code>198.51.100.50 PTR</code> returned <code>nxdomain</code> (<code>name does not exist</code>). This lookup would help check the possible origin IP. Collection logged 0 failed and 14 no-data queries.</p>
 </section>
 <section id='meta'>
 <h2>Run details</h2>
@@ -134,7 +134,7 @@
 </section>
 <section id='links'>
 <h2>Links, by confidence</h2>
-<p>Each link is a lead, not a conclusion. High means the evidence is specific (for example a shared certificate or a self-hosted nameserver). Low usually means the related entity is shared infrastructure — a CDN, managed DNS, a mail provider, a registrar, or a bulk-hosting netblock — and should not be read as affiliation on its own.</p>
+<p>Each link is a lead, not a conclusion. High means the evidence is specific (for example a shared certificate or a self-hosted nameserver). Low usually means the related entity is shared infrastructure (a CDN, managed DNS, a mail provider, a registrar, or a bulk-hosting netblock) and should not be read as affiliation on its own.</p>
 <div class='links'>
 <h3 id='links-high'>High confidence <span class='count'>15</span></h3>
 <div class='link-grid' data-confidence='high'>
