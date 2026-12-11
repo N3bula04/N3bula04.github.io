@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Intel Brief: fictional sample brief | Jeremy</title>
+<meta name="description" content="A fictional Video Intel Brief sample: a named person shown with the evidence for the name, timestamped key points and the transcript.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="report-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="brand" href="../index.html">Jeremy</a>
+    <ul>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#focus">Focus</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+  <header class="report-hero wrap">
+    <p class="back"><a href="../index.html#projects">← Back to portfolio</a></p>
+    <p class="eyebrow">Video Intel Brief · Sample brief</p>
+    <h1>Harbour update: sample brief</h1>
+    <p class="lede">Output from <code>vib analyze</code> on a 20-second synthetic clip, presented here so it can be read in the browser. The clip, the reporter and the newsroom are fictional.</p>
+    <ul>
+      <li>One person is named, <strong>Maya Lim</strong>, and the brief shows exactly why: her own self-introduction at 00:00, quoted with its timestamp.</li>
+      <li>Nothing else in the clip is treated as a person's name. With no evidence, the tool leaves a person unnamed rather than guess.</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/N3bula04/video-intel-brief" rel="noopener">View code on GitHub</a>
+    </div>
+  </header>
+
+  <div class="wrap report-body">
+    <aside class="banner" role="note">
+      <p class="banner-label">Fictional offline demo</p>
+      <p>The clip was made with FFmpeg: a caption bar over a plain background and a test tone. No real video or person was used. As in the project's offline tests, a scripted transcript stood in for the Whisper speech model, and face analysis and voice clustering were switched off for this run. The names, evidence, key points and transcript table below are what the tool produced from that input.</p>
+    </aside>
+
+    <nav class="toc" aria-label="Brief sections">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#names">Named people and evidence</a></li>
+        <li><a href="#key-points">Key points</a></li>
+        <li><a href="#transcript">Transcript</a></li>
+        <li><a href="#limits">Gaps and limits</a></li>
+      </ol>
+    </nav>
+
+    <section id="names">
+      <h2>Named people and evidence</h2>
+      <dl class="meta-list">
+        <div><dt>Name</dt><dd>Maya Lim</dd></div>
+        <div><dt>Evidence</dt><dd>Self-introduction in the transcript at <time>00:00:00</time></dd></div>
+        <div><dt>Quote</dt><dd>“Good evening. I'm Maya Lim, reporting from Harbour Point for Harbour News.”</dd></div>
+        <div><dt>Confidence</dt><dd>95% (evidence score, not a calibrated probability)</dd></div>
+      </dl>
+      <p class="report-footnote">The tool names people only from captions, self-introductions or the post's own details. It does no facial recognition and no reverse face search.</p>
+    </section>
+
+    <section id="key-points">
+      <h2>Key points</h2>
+      <ul>
+        <li><time>00:00:00</time> I'm Maya Lim, reporting from Harbour Point for Harbour News.</li>
+        <li><time>00:00:04</time> The ferry terminal reopened this morning after three weeks of repairs to the main pier.</li>
+        <li><time>00:00:09</time> Port officials say the new pier can take two ferries at once, which should cut queues at peak hours.</li>
+        <li><time>00:00:14</time> Commuters we spoke to welcomed the change, but some asked why the work took longer than planned.</li>
+      </ul>
+    </section>
+
+    <section id="transcript">
+      <h2>Transcript</h2>
+      <div class="table-wrap" tabindex="0"><table><caption>Transcript of the fictional clip</caption><thead><tr><th scope="col">Time</th><th scope="col">Text</th></tr></thead><tbody>
+        <tr><td data-label="Time">00:00:00 – 00:00:04</td><td data-label="Text">Good evening. I'm Maya Lim, reporting from Harbour Point for Harbour News.</td></tr>
+        <tr><td data-label="Time">00:00:04 – 00:00:09</td><td data-label="Text">The ferry terminal reopened this morning after three weeks of repairs to the main pier.</td></tr>
+        <tr><td data-label="Time">00:00:09 – 00:00:14</td><td data-label="Text">Port officials say the new pier can take two ferries at once, which should cut queues at peak hours.</td></tr>
+        <tr><td data-label="Time">00:00:14 – 00:00:18</td><td data-label="Text">Commuters we spoke to welcomed the change, but some asked why the work took longer than planned.</td></tr>
+        <tr><td data-label="Time">00:00:18 – 00:00:20</td><td data-label="Text">Maya Lim, Harbour News.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section id="limits">
+      <h2>Gaps and limits</h2>
+      <ul>
+        <li>This run used a scripted transcript, so it shows how names and evidence are reported, not how well Whisper hears real speech.</li>
+        <li>Caption reading, speaker cards and voice-to-face links need face analysis and voice clustering, which were off here. A full run on a real clip adds them.</li>
+        <li>On 6 held-out test videos, name precision was about 80% and recall about 31%. That is a small sample, so treat it as a rough guide.</li>
+        <li>Output is a set of leads to verify, not a finding of fact.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Jeremy. Personal site; views are my own. This page is a fictional offline demo. No tracking or analytics on this site.</p>
+  </div>
+</footer>
+</body>
+</html>
