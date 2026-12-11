@@ -104,18 +104,20 @@
         <p class="project-summary">Turns a public video into a one-page brief with a transcript, on-screen text, speakers and evidence for each name.</p>
         <ul>
           <li>Names come only from captions, self-introductions or post details, with evidence for each.</li>
+          <li>A claims worksheet (<code>claims.csv</code>) lists each claim with its time, speaker and a first check, all marked unverified.</li>
+          <li>A provenance record logs the file’s SHA-256, size and UTC collection and analysis times, with no folder path or location tags.</li>
           <li>No facial recognition or reverse face search.</li>
         </ul>
         <div class="project-visual">
           <img src="assets/video-brief-thumb.png" alt="Fictional brief entry showing a field reporter’s name supported by a caption at 00:02 and a self-introduction at 00:14" width="1280" height="800" loading="lazy">
         </div>
-        <p class="howto"><strong>How to use:</strong> <a href="samples/video-intel-brief-sample.html">Read the sample in your browser</a>, or download and run on your own computer. See <a href="https://github.com/N3bula04/video-intel-brief#readme">README</a>.</p>
+        <p class="howto"><strong>How to use:</strong> <a href="samples/video-intel-brief-sample.html">Read the sample in your browser</a>, or install it and run <code>vib demo</code>, an offline demo with fictional speakers and no model downloads (needs FFmpeg). See <a href="https://github.com/N3bula04/video-intel-brief#readme">README</a>.</p>
         <p class="project-links">
           <a href="samples/video-intel-brief-sample.html">Sample brief</a>
           <a href="https://github.com/N3bula04/video-intel-brief">View code</a>
           <a href="https://github.com/N3bula04/video-intel-brief#readme">README</a>
         </p>
-        <p class="limits"><strong>Limits:</strong> ~80% name precision and ~31% recall on 6 unseen test videos, a small sample; best on English news/interview clips with name captions.</p>
+        <p class="limits"><strong>Limits:</strong> ~80% name precision and ~31% recall on 6 unseen test videos, a small sample; best on English news/interview clips with name captions. Chinese caption names are new and tested only on made-up clips, not real broadcasts.</p>
       </article>
 
       <article class="project">
